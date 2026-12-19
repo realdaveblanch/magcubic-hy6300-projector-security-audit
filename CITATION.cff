@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it as follows."
+type: report
+title: "Magcubic HY6300 / Allwinner H726 Android Projector Firmware Security Audit"
+authors:
+  - name: "realdaveblanch"
+year: 2026
+url: "https://github.com/realdaveblanch/magcubic-hy6300-projector-security-audit"
+keywords:
+  - Magcubic HY300 Pro
+  - HY6300
+  - Allwinner H726
+  - Android TV projector security
+  - firmware security
+  - Zeasn WhaleTV
+  - Hanychx
+  - LuminaGo
+license: MIT

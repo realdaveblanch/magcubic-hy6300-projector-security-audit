@@ -1,0 +1,82 @@
+Redacted decompiled excerpts from updated com.htc.screensaver
+SHA-256: ba40cc508e7a092015b47b58f4c2f93891f01ac8e7f7ac6b65f7ac52679a88ab
+Purpose: prove accessibility force-enable logic, advertising/analytics initialization, and self-update behavior.
+
+--- Zeasn ad SDK initialization with device metadata ---
+
+WhaleAdSDK.getInstance().init(
+    context,
+    "release",
+    new AdBean.Builder()
+        .deviceTypeValue(deviceType)
+        .mac(this.macAddress)
+        .brandId("177")
+        .productId("7777777")
+        .sceneId("WhaleAds")
+        .functionType("TvLauncher")
+        .terminalType("TV")
+        .build(),
+    callback
+);
+
+--- analytics initialization ---
+
+options.setAutoTrackEventType(7);
+options.setUploadDataType(3);
+options.setFlushInterval(10, 60);
+options.buildServerUrl("release");
+options.setProduct_id(branch.getProduct_Sum());
+options.setBrand_id(branch.getBrand_Sum());
+options.setDeviceSet(branch.getDevice_Sum());
+options.setProduct_type("launcher");
+options.setDeviceInfoBusiType("AOSP_DEVICE_INFORMATION");
+options.setFirmwareVersion(systemBuildDescription);
+options.setMc_Firmwareid_SN(this.macAddress, "", "");
+ZeasnAnalytics.startWithConfigOptions(context, options);
+
+--- accessibility service initialization ---
+
+ABSettingObserver.getInstance().registerObserver(context);
+updateAccessibilityService(context, Utils.SERVICE_NAME(context), true);
+
+--- accessibility force-enable logic ---
+
+enabledServices = getEnabledServicesFromSettings(context);
+toggledService = ComponentName.unflattenFromString(serviceName);
+if (enable && !enabledServices.contains(toggledService)) {
+    enabledServices.add(toggledService);
+}
+// serialize enabled component list
+Settings.Secure.putInt(contentResolver, "accessibility_enabled", 1);
+Settings.Secure.putString(contentResolver, "enabled_accessibility_services", serializedList);
+
+Important: this requires WRITE_SECURE_SETTINGS. Normal third-party apps do not hold it; the system-UID host does.
+
+--- MAC-derived EUI-64-like user-agent construction ---
+
+mac = mac.replace(":", "");
+if (mac.length() > 6) {
+    eui64 = mac.replace(mac.substring(0, 6), mac.substring(0, 6) + "fffe");
+}
+return "ZeasnAOSP/" + Build.VERSION.RELEASE +
+       " (EUI64=" + eui64 +
+       ";DeviceType=" + deviceType +
+       ";ProductID=" + productId +
+       ";DeviceSetID=" + deviceSetId +
+       ";BrandID=" + brandId +
+       ";ClientPKG=" + packageName + ...)";
+
+--- host self-update download/install ---
+
+localPath = externalFilesDir + "/Screensaver_V" + upgrade.getNewVersionNum() + ".apk";
+downloadId = FileDownloader.getImpl()
+    .create(upgrade.getDownloadUrl())
+    .setPath(localPath)
+    .addHeader("User-Agent", zeasnUserAgent)
+    .setAutoRetryTimes(3)
+    .setListener(callback)
+    .start();
+
+installer = new com.zeasn.installer.Installer(context);
+installer.setSilenceFailedWithThenManual(false);
+installer.addInstallApk(localPath, context.getPackageName());

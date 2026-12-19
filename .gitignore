@@ -1,0 +1,36 @@
+# Local analysis artifacts
+*.apk
+*.apks
+*.zip
+*.dex
+*.jar
+*.so
+
+# Device captures that may contain secrets
+capture/
+device-state/
+logs/
+*.pcap
+*.pcapng
+logcat*.txt
+dumpsys*.txt
+netstat*.txt
+settings-secure.txt
+pm-paths.tsv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Deliberate exceptions:
+# text snippets under evidence/snippets are curated and may be committed.
+!evidence/snippets/*.txt

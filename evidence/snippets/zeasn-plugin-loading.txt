@@ -1,0 +1,74 @@
+Redacted decompiled excerpts from updated com.htc.screensaver
+SHA-256: ba40cc508e7a092015b47b58f4c2f93891f01ac8e7f7ac6b65f7ac52679a88ab
+Purpose: prove privileged dynamic plugin initialization, update selection, MD5 validation, and reflective entry-point invocation.
+
+--- plugin framework initialization ---
+
+com.zeasn.plugin.hook.ams.AMSHookManager.init(p2.getPackageName());
+com.zeasn.plugin.reflection.Reflection.unseal(p2.getBaseContext());
+com.zeasn.plugin.hook.ams.AMSHookManager.hookInstrumentation(p2.getBaseContext());
+
+--- plugin archive package validation ---
+
+packageInfo = context.getPackageManager().getPackageArchiveInfo(path, 1);
+if ("com.zeasn.dynamic.plugin".equals(packageInfo.packageName)) {
+    versionName = packageInfo.versionName;
+    versionCode = packageInfo.versionCode;
+    return String.valueOf(packageInfo.versionCode);
+}
+
+--- MD5 validation before loading ---
+
+if (p2 != 100) {
+    expected = PreferUtil.get(context, key, "");
+} else {
+    expected = MD5Util.getMD5CheckAssets(context, assetsPluginName);
+}
+actual = MD5Util.getMD5CheckFile(context, path);
+return expected != null && expected.equals(actual);
+
+--- plugin file selection ---
+
+download = cacheDir/pluginA-download.zip
+newPlugin = cacheDir/pluginA-new.zip
+defaultPlugin = cacheDir/pluginA-default.zip
+
+if (!download.exists()) {
+    if (!newPlugin.exists()) {
+        copyAssetsFile(context, assetsPluginName, defaultPlugin)
+        return defaultPlugin;
+    }
+    return newPlugin;
+}
+return download;
+
+--- dex/resource injection ---
+
+if (checkFileMD5(pluginFile.getAbsolutePath(), sourceType, versionCode)) {
+    PluginUpdate.nativePluginVersionCode = Utils.getPackageVersionCode(context, pluginFile);
+    if (ClassLoaderHookManager.init(context, pluginFile.getAbsolutePath(), "")) {
+        // plugin dex/resource load reported successful
+        listener.onSucceed(pluginFile.getAbsolutePath(), versionCode, sourceType);
+    }
+}
+
+--- SaaS-driven update decision ---
+
+PluginUpdate.nativePluginVersionCode = getNativePluginVersionCode(context);
+SaasManager.getInstance().getAppSilent().subscribe(new PluginUpdate$1(context));
+
+--- server-selected download ---
+
+url = SaasManager.getInstance().getAppDownloadUrl(appSilent.getTargetAppVsInfo().getVsId());
+target = cacheDir/pluginA-download.zip;
+DownloadUtils.downLoadFile(context, url, target.getAbsolutePath(), callback);
+
+--- reflective transmission of server rules into plugin code ---
+
+json = new com.google.gson.Gson().toJson(ruleList);
+clazz = Class.forName("com.zeasn.dynamic.plugin.SiManager");
+method = clazz.getMethod("start", String.class);
+method.setAccessible(true);
+method.invoke(clazz, json);
+
+Note: the embedded plugin in this exact sample did not contain a complete SiManager implementation. The reflective path is nevertheless present in the host framework and may be used with different downloaded plugin payloads.

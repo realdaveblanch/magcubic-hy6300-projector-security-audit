@@ -1,0 +1,55 @@
+type,value,context,confidence,notes
+domain,appstore.hanychx.com,StoreOS catalog/update/install-report backend,verified-local,"Endpoints include /device/sign/app/list, /device/sign/app/update/check, /device/app/install/report"
+domain,ota.hanychx.com,HY OTA updater backend,verified-local,"Endpoints include /api/ota/check and /api/ota/upgradeResult"
+domain,faq.hanychx.com,StoreOS privacy-policy host,verified-local,Some references use cleartext HTTP
+domain,api.bigbigcloud.cn,Allwinner DeviceHive OTA REST backend,verified-local,Observed as cleartext http:// in com.softwinner.update
+domain,ws.bigbigcloud.cn,Allwinner DeviceHive OTA WebSocket backend,verified-local,Observed as cleartext ws:// in com.softwinner.update
+domain,ssp.zeasn.tv,Zeasn advertising SSP,verified-local,Embedded dynamic plugin and host SDK
+domain,ssp-acc.zeasn.tv,Zeasn advertising SSP acceptance environment,verified-local,Hardcoded alternate environment
+domain,staticssp.zeasn.tv,Zeasn PAL/static ad resources,verified-local,Hardcoded in dynamic plugin
+domain,cache.zeasn.tv,Zeasn cached web ad resources,verified-local,Hardcoded web-ad entry URLs
+domain,saas.zeasn.tv,Zeasn SaaS/device API,verified-local,Used by plugin framework and SaaS manager
+domain,log.saas.zeasn.tv,Zeasn analytics/log upload,verified-local,Hardcoded logging endpoint
+domain,smarttv.zeasn.tv,Zeasn SmartTV/launcher servlet,verified-local,BluePortServlets/launcher paths
+domain,recommend.zeasn.tv,Zeasn recommendation API,verified-local,tag/api/v1/ad/byMac path
+domain,product.zeasn.tv,Zeasn product API,verified-local,Hardcoded SaaS endpoint
+domain,planner.zeasn.tv,Zeasn planner API,verified-local,Hardcoded SaaS endpoint
+domain,chat.zeasn.tv,Zeasn chat API,verified-local,Hardcoded SaaS endpoint
+domain,skillstore.zeasn.tv,Zeasn skill-store API,verified-local,Hardcoded SaaS endpoint
+domain,ntp.zeasn.tv,Zeasn NTP/time service,verified-local,Cleartext http:// reference
+domain,zpubcld.com,Zeasn failover domain family,verified-local,Configured as failover for zeasn.tv
+domain,whaletv.com,WhaleTV/ads content and metadata,verified-local,Ad SDK references
+domain,watch.whaletvplus.com,WhaleTV ad page-url value,verified-local,Embedded in ad request construction
+domain,luminago.app,LuminaGo public service,verified-local,Remote-control ecosystem
+domain,proxy.luminago.app,LuminaGo proxy endpoint,verified-local,Embedded in receiver code
+domain,relay.luminago.app,LuminaGo persistent WebSocket relay,verified-local,wss://relay.luminago.app/ws/device observed in logs
+domain,fb-api.aodintech.com,CloseDialog bug-report upload endpoint,verified-local,/upload/create /upload/chunk /upload/breakpoint paths
+domain,api.deepseek.com,CloseDialog AI service endpoint,verified-local,Embedded bearer credential was present; credential redacted
+ip,188.114.97.5,Cloudflare anycast observed as remote endpoint for LuminaGo relay,verified-local,"Shared CDN IP; weak IOC by itself, use domain instead"
+port,8899,LuminaGo unauthenticated local HTTP API,verified-local,Listening on 0.0.0.0 before containment
+port,5555,adbd network debugging,verified-local,Enabled on audited device
+package,com.hy.storeos,system-privileged Hanychx store/updater,verified-local,Do not restore
+package,com.htc.screensaver,system-privileged Zeasn screensaver/plugin host,verified-local,Do not restore updated malicious version
+package,com.zeasn.dynamic.plugin,embedded dynamically loaded Zeasn plugin,verified-local,Loaded inside system-UID host
+package,com.android.vending,fake Play Store/Tubesky,verified-local,Do not restore
+package,com.htc.btremote.receiver,LuminaGo remote-control receiver,verified-local,Disabled on audited device
+package,com.hy.hyotaupdate,vendor OTA updater,verified-local,Attack surface; not classified as malware by itself
+package,com.softwinner.update,Allwinner updater,verified-local,Attack surface; not classified as malware by itself
+sha256,c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8,common signer certificate observed on factory/updated suspect packages,verified-local,Generic Android test-key-like certificate
+sha256redacted-secret,606be4be7da45ecaae02068579b7579f4c9218c87fa7e3678b3b151c78457908,SHA-256 of hardcoded default StoreOS channel key,verified-local,Secret value intentionally not published
+sha256redacted-secret,d4ce3ab71f3af37c44c839c0c79466fd13c9db9c25c0ddb8f1a670be31c0da3d,SHA-256 of hardcoded HY OTA appKey,verified-local,Secret value intentionally not published
+sha256redacted-secret,a0bee7af6501d9ea6913d63bd293b2d998da7d9c928d174af70b929b8e6783f0,SHA-256 of embedded DeepSeek bearer token,verified-local,Credential intentionally not published
+path,/product/app/HY_StoreOs_QZ,factory StoreOS location,verified-local,System product partition
+path,/product/app/ScreenSaveQZ,factory screensaver location,verified-local,System product partition
+path,/product/app/luminago_receiver,LuminaGo receiver location,verified-local,System product partition
+path,/data/app/*/com.hy.storeos-*/base.apk,silent update layer path pattern,verified-local,Exact random directory redacted/generalized
+path,/data/app/*/com.htc.screensaver-*/base.apk,silent update layer path pattern,verified-local,Exact random directory redacted/generalized
+mdns,_luminago._tcp,LuminaGo local service discovery,verified-local,Service name observed as LuminaGo-Projector
+url,wss://relay.luminago.app/ws/device,LuminaGo outbound persistent relay channel,verified-local,Query device_id/token redacted in documentation
+url,https://appstore.hanychx.com/device/sign/app/list,StoreOS signed app catalog,verified-local,POST endpoint
+url,https://appstore.hanychx.com/device/sign/app/update/check,StoreOS signed update check,verified-local,POST endpoint
+url,https://appstore.hanychx.com/device/app/install/report,StoreOS install report,verified-local,POST endpoint
+url,https://ota.hanychx.com/api/ota/check,HY OTA update check,verified-local,POST endpoint
+url,https://ota.hanychx.com/api/ota/upgradeResult,HY OTA result report,verified-local,POST endpoint
+url,http://api.bigbigcloud.cn/dh/v2/rest,Allwinner DeviceHive REST endpoint,verified-local,Cleartext HTTP
+url,ws://ws.bigbigcloud.cn/dh/v2/websocket,Allwinner DeviceHive WebSocket endpoint,verified-local,Cleartext WS

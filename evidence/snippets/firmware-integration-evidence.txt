@@ -1,0 +1,35 @@
+Sanitized firmware-integration evidence
+
+1. Active/default screensaver resolution
+
+The system log resolved the configured screensaver component as:
+
+   default_screensaver_compnent is com.htc.screensaver/.ScreenSaverService
+
+This indicates the package was integrated into system behavior, not merely installed as dormant user software.
+
+2. Persistent attempts to start StoreOS after removal
+
+After the StoreOS update layer was removed for user 0, the current-boot log repeatedly contained service-start failures resembling:
+
+   Unable to start service Intent { cmp=com.hy.storeos/.service.CheckUpdateService } U=0: not found
+
+The retries occurred roughly once per second across the capture. This indicates firmware/system logic continued to expect and start the updater service.
+
+3. OEM background-management whitelist
+
+Vendor background-management configuration/log output included entries resembling:
+
+   com.htc.storeos
+   com.hy.storeos
+   com.hy.hyotaupdate
+
+This indicates update/store components were intended to survive memory/process cleanup.
+
+4. Silent update provenance
+
+Both suspect packages had /data/app update layers with installer attribution null. Containment output later confirmed update removal success. Factory versions remained in the read-only product partition.
+
+Interpretation:
+
+Together these observations support vendor/firmware-level integration rather than ordinary user-installed malware. They do not prove which exact server operator pushed each update.

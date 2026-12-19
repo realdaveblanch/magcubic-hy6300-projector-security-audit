@@ -1,0 +1,31 @@
+Sanitized runtime evidence for com.htc.btremote.receiver / LuminaGo
+Device identifiers, tokens, Wi-Fi names, and precise LAN identifiers are redacted.
+
+Observed before containment on the audited device:
+
+1. Process started after boot through the receiver boot path.
+2. Foreground service .ble.GattServerService started.
+3. mDNS service registered:
+   service type: _luminago._tcp
+   service name: LuminaGo-Projector
+   port: 8899
+4. HTTP API listened on 0.0.0.0:8899.
+5. A LAN HTTP request to the device information endpoint succeeded without authentication.
+6. Cloud relay log lines repeatedly resembled:
+
+   CloudRelayClient started, deviceId=luminago_[REDACTED]
+   Connecting to wss://relay.luminago.app/ws/device?device_id=luminago_[REDACTED]&token=[REDACTED]
+
+7. Static code references included:
+   proxy.luminago.app
+   relay.luminago.app
+   wss://relay.luminago.app/ws/device
+
+8. After disabling com.htc.btremote.receiver:
+   - the process disappeared;
+   - port 8899 stopped responding;
+   - the cloud connection left the established state.
+
+Interpretation:
+
+This proves local unauthenticated control exposure and an outbound cloud-relay control channel. It does not by itself prove residential-proxy abuse.

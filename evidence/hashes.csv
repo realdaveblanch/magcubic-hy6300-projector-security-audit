@@ -1,0 +1,32 @@
+artifact,package,version,sha256,role,provenance
+com.hy.storeos-1.apk,com.hy.storeos,2609042030 / versionCode 135,3f0d4dfea5905b109a537d0368d8ba8da7b492c8c814f4bd78f16be3dd389876,silent-updated store/updater,extracted from /data/app update layer on audited device
+com.hy.storeos.factory.apk,com.hy.storeos,2606150950 / versionCode 118,682390e4c03ad9f93b91c623a94825742e2688daa52e6540771572e9bbd006a0,factory store/updater,extracted from /product/app/HY_StoreOs_QZ
+com.htc.screensaver-1.apk,com.htc.screensaver,2.0.1 / versionCode 2000100,ba40cc508e7a092015b47b58f4c2f93891f01ac8e7f7ac6b65f7ac52679a88ab,silent-updated screensaver,extracted from /data/app update layer on audited device
+com.htc.screensaver.factory.apk,com.htc.screensaver,2601091841 / versionCode 1,391656a7dbff8cf54d4887acd0fa21557402d63fbe52b4982a8f46388b30907b,factory screensaver,extracted from /product/app/ScreenSaveQZ
+WhaleTV_AD_SDK_8000712.apk,com.zeasn.dynamic.plugin,8.0.7.12 / versionCode 8000712,f0942006cf1b752c860fb8092d6c71be3e0bf93e2873674e04936d58358e63ec,embedded Zeasn dynamic plugin,extracted from assets of updated com.htc.screensaver
+Tubesky.apk,com.android.vending,34.1.09,4b6d959d97f0222cedce87684dd64eeefbbc0ebec141208600aaaa0d70650008,fake Play Store sample,extracted from product partition
+com.hy.hyotaupdate.apk,com.hy.hyotaupdate,2608171401,47761664c6f18533f2172a7d70aa88602ce7897035ee672ded97261e3b14bbb1,vendor OTA updater,extracted from /product/app/HY_OtaUpdate_QZ
+com.hy.hyotaupdate.factory.apk,com.hy.hyotaupdate,2608171401,47761664c6f18533f2172a7d70aa88602ce7897035ee672ded97261e3b14bbb1,vendor OTA updater factory copy,factory partition copy identical in audited evidence set
+com.softwinner.update.apk,com.softwinner.update,2.1.0,2dfcc0c7caa3f8f5f952868829bdff643312bc88224f0164da675b6a2ec0e6fc,Allwinner system updater,extracted from /system/priv-app/Update
+com.softwinner.update.factory.apk,com.softwinner.update,2.1.0,2dfcc0c7caa3f8f5f952868829bdff643312bc88224f0164da675b6a2ec0e6fc,Allwinner updater factory copy,factory partition copy identical in audited evidence set
+com.htc.closedialog.apk,com.htc.closedialog,unknown,e4146e4ea9fbb6a111aacb99902b54526bff50a85401b0be44edfa1c593c210b,privileged hardware/dialog services,extracted from /product/app/CloseDialog
+com.htc.magcubicos.apk,com.htc.magcubicos,unknown,fd07141d422f261017c25aabdc69cf9ef2e0c042235bee7c2d6f241a4e248aab,stock launcher/settings,extracted from /product/app/HY_MagcubicOS
+com.softwinner.tv.factorymenu.apk,com.softwinner.tv.factorymenu,0.0.1,e429c75691cd506f5098025757548c8b35fd44f81b8dd757bb37553277d7211c,factory engineering menu,extracted from /system/priv-app/AwTvFactoryMenu
+com.android.toofifi.apk,com.android.toofifi,unknown,8ab67e6b161cf81d72bb068d4527e0547c3edcf0b05424ec59f15aafc6b4725a,casting core,extracted from /system/app/HanYingH713TVApp_HY
+com.mphotool.airplay.apk,com.mphotool.airplay,V1.0.1.8_22067_20260921,dee327ff4c2c65bd134114d7b4ac6ab3476455fa0a179ca322fd66163e8e4e62,silently updated AirPlay component,extracted from /data/app update layer
+com.mphotool.dlna.apk,com.mphotool.dlna,unknown,07ad84cec6d446d427497bbd14798edfe62728a0036f43b550a5d9bf893d75b9,DLNA casting component,extracted from system/product application area
+com.mphotool.usbcastserver.apk,com.mphotool.usbcastserver,unknown,544fbea5ce4a72860004e5790d43f1ad96bc11ea854c7d494febc30c31a971ae,USB/cable casting server,extracted from system/product application area
+com.toofifi.lineserver.apk,com.toofifi.lineserver,unknown,21e43477659ee05de57c6cb4eed80ba63e3a847c51c9d6a87d3588be29dd748c,USB/cable casting support,extracted from system/product application area
+com.htc.hyk_test.apk,com.htc.hyk_test,2.6.7,9994b1b328ced47f52f204d6c7e0571820a59619f97cbd81db535b5e1d7c33c7,factory QA test app,extracted from /product/app/HYK_TEST
+com.htc.hyk_pcba.apk,com.htc.hyk_pcba,unknown,73c8cb86bcdd9ada6d329e253058cacca48c103d62cda67a99e34d05c14cfec3,factory PCBA test app,extracted from /product/app/HYK_TEST_PCBA
+com.hisilicon.explorer.apk,com.hisilicon.explorer,unknown,ad324ea72be7394dd4695bfdfbc5ef6a60b561718b9414431755a51b2d4d4855,file manager/Samba,extracted from /system/app/HiFileManager
+com.softwinner.vis.apk,com.softwinner.vis,unknown,c12f76613b0808c57b69a3eac88b92d9638cf4d385d71ef7ca7a531a8626e7ce,TV input service,extracted from /system/priv-app/VideoInputService
+com.hysd.vafocus.apk,com.hysd.vafocus,unknown,f406e8bc7c7e95db7be89446e6624b49295213103290ae5a2ff75822cbf6f6f1,autofocus/keystone service,extracted from /product/app/tpjz_allwinner
+com.htc.clearmemory.apk,com.htc.clearmemory,unknown,c9c59c39f8c0e8ffac8bccc10cf05daaf94996c7cf766cffb49eb3f4c40e7336,memory cleaner utility,extracted from system/product application area
+com.htc.htcbluetoothremotecontrol.apk,com.htc.htcbluetoothremotecontrol,unknown,ce3dbb0db187f4d1820c13ff867ab6e403c7f02f1e12ff29649a3ca8e90b1a78,physical Bluetooth remote support,extracted from system/product application area
+com.htc.samescreen.apk,com.htc.samescreen,unknown,1688ab00c3698f8487b1d1c3421a4d7192c2017398712ac623f1881a0a3dcb18,vendor mirroring/casting utility,extracted from system/product application area
+com.softwinner.awlivetv.apk,com.softwinner.awlivetv,unknown,565c57034f9f0fc7a1e103b75beca4860128bf076710abff893c569775dbaeda,TV input/live TV support,extracted from system/product application area
+com.softwinner.awsource.apk,com.softwinner.awsource,unknown,c3d4fc80ccfad45748406521baa9a6413e75a7fe7882cc3e183334b5c819962e,HDMI/AV source support,extracted from system/product application area
+com.softwinner.miracastReceiver.apk,com.softwinner.miracastReceiver,unknown,0588771fd7d178b26c2d164d8923017b41cf628cd6337415a8421b793881c0f8,Miracast receiver,extracted from system/product application area
+com.softwinner.TvdVideo.apk,com.softwinner.TvdVideo,unknown,b47356a4abc0fbb0842125de33e454228a8a6aafa470472bea3f8178f6ecf6b6,video playback component,extracted from system/product application area
+common signing certificate,multiple packages,not applicable,c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8,generic Android test-key-like signer,observed on factory and silent-updated suspect packages

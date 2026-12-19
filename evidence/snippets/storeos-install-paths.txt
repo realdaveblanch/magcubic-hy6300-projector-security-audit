@@ -1,0 +1,61 @@
+Redacted decompiled excerpts from com.hy.storeos update artifact
+SHA-256: 3f0d4dfea5905b109a537d0368d8ba8da7b492c8c814f4bd78f16be3dd389876
+Purpose: prove server-validated install flow, reversible obfuscation, pm install and xapk session installation.
+
+--- hash/sign validation of downloaded file ---
+
+v1_76 = com.bumptech.glide.d.H(new java.io.File(v4.getFileSavePath()));
+v2_45 = com.bumptech.glide.d.f0(new java.io.File(v4.getFileSavePath()));
+if (!v4.getSign().equals(v1_76)) {
+    if (!v4.getSign().equals(v2_45)) {
+        // report sign_error and remove queued download
+    }
+}
+// otherwise report sign_success and start install
+
+--- reversible .bpp/.apk transformation ---
+
+v1_8.append(v4.getFileSavePath().substring(0, v4.getFileSavePath().lastIndexOf(".")));
+v1_8.append("des.apk");
+v1_24 = v1_8.toString();
+if (!o3.c.c(v4.getFileSavePath(), v4.getReverseLen(), v1_24)) {
+    // install parse err
+} else {
+    v4.setFileSavePath(v1_24);
+}
+
+--- direct privileged pm install path ---
+
+if ((v0_7.equals("")) || (Integer.parseInt(v0_7) > v4.getVersionCode())) {
+    v0_10 = new StringBuilder("pm install -r ");
+    v0_10.append(v4.getFileSavePath());
+    v0_12 = Runtime.getRuntime().exec(v0_10.toString());
+    // success/failure parsed from process output
+}
+
+--- xapk extraction and PackageInstaller session ---
+
+v12_8 = new java.util.zip.ZipFile(v0_73);
+v13_8 = v12_8.entries();
+while (v13_8.hasMoreElements()) {
+    v0_120 = ((java.util.zip.ZipEntry) v13_8.nextElement());
+    v14_1 = v12_8.getInputStream(v0_120);
+    v15_3 = new java.io.FileOutputStream(new java.io.File(v7_13.getAbsolutePath(), v0_120.getName()));
+    // archive entry is copied to disk
+}
+
+v12_16 = context.getPackageManager().getPackageInstaller();
+v13_13 = v12_16.createSession(new PackageInstaller.SessionParams(MODE_FULL_INSTALL));
+v14_0 = outputDirectory.listFiles();
+// every extracted *.apk is streamed into the install session
+v15_1.fsync(outputStream);
+// completion broadcast:
+v0_88 = new android.content.Intent("com.xapk.install");
+v0_88.putExtra("package", v4.getId());
+v15_1.commit(pendingIntent.getIntentSender());
+
+--- server-selected silent uninstall call path ---
+
+v5.c.put(v4.getId(), v4);
+com.bumptech.glide.d.X(v5.getPackageManager(), v4.getId());
+// X uses hidden PackageManager.deletePackage reflection in reviewed code
